@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block title %}Навички — {{ me.name }}{% endblock %}
+
+{% block content %}
+<section class="page-intro">
+    <h1>Навички</h1>
+    <p>Технології, з якими я вже працювала в навчальних, командних і власних проєктах.</p>
+</section>
+
+<section class="skill-card" aria-label="Перелік навичок">
+    <ul>
+        {% for skill in me.skills %}
+        <li>{{ skill }}</li>
+        {% endfor %}
+    </ul>
+</section>
+{% endblock %}

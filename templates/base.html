@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Сайт-візитка {{ me.name }}">
+    <title>{% block title %}{{ me.name }}{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="page-shell">
+        <header class="site-header">
+            <a class="brand" href="{{ url_for('home') }}" aria-label="На головну">
+                <span class="brand-mark" aria-hidden="true">{{ me.initials }}</span>
+                <span>{{ me.name }}</span>
+            </a>
+            <nav class="nav" aria-label="Головна навігація">
+                <a class="{% if request.endpoint == 'home' %}active{% endif %}" href="{{ url_for('home') }}">Головна</a>
+                <a class="{% if request.endpoint == 'about' %}active{% endif %}" href="{{ url_for('about') }}">Про мене</a>
+                <a class="{% if request.endpoint == 'skills' %}active{% endif %}" href="{{ url_for('skills') }}">Навички</a>
+            </nav>
+        </header>
+
+        <main>
+            {% block content %}{% endblock %}
+        </main>
+
+        <footer class="site-footer">
+            <p>Створено на Flask · {{ me.city }}</p>
+            <a href="{{ me.github }}" target="_blank" rel="noreferrer">GitHub ↗</a>
+        </footer>
+    </div>
+</body>
+</html>

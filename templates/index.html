@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}{{ me.name }} — сайт-візитка{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-copy">
+        <p class="eyebrow">Привіт! Я</p>
+        <h1>{{ me.name }}</h1>
+        <p class="hero-role">{{ me.role }}</p>
+        <p class="hero-summary">{{ me.summary }}</p>
+        <div class="hero-actions">
+            <a class="button primary" href="{{ url_for('about') }}">Познайомитися ближче</a>
+        </div>
+    </div>
+    <div class="profile-card" aria-label="Коротка інформація">
+        <div class="avatar" aria-hidden="true">{{ me.initials }}</div>
+        <dl>
+            <div><dt>Місто</dt><dd>{{ me.city }}</dd></div>
+            <div><dt>Вік</dt><dd>{{ me.age }}</dd></div>
+        </dl>
+    </div>
+</section>
+
+<section class="section">
+    <h2 class="section-heading">Мої проєкти</h2>
+    <div class="project-grid">
+        {% for project in projects %}
+        <a class="project-card" href="{{ url_for('project', id=project.id) }}">
+            <div>
+                <p>{{ project.type }}</p>
+                <h3>{{ project.title }}</h3>
+                <div class="tags">
+                    {% for technology in project.technologies[:3] %}
+                    <span>{{ technology }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+            <span class="arrow">↗</span>
+        </a>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

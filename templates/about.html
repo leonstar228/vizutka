@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}Про мене — {{ me.name }}{% endblock %}
+
+{% block content %}
+<section class="page-intro">
+    <h1>Про мене</h1>
+    <p>{{ me.summary }}</p>
+</section>
+
+<section class="about-layout">
+    <article class="story-card">
+        <h2>Освіта</h2>
+        <p>{{ me.education }}</p>
+    </article>
+    <aside class="facts-card">
+        <h2>Коротко</h2>
+        <dl>
+            <div><dt>Ім’я</dt><dd>{{ me.name }}</dd></div>
+            <div><dt>Вік</dt><dd>{{ me.age }} років</dd></div>
+            <div><dt>Місто</dt><dd>{{ me.city }}, Україна</dd></div>
+        </dl>
+    </aside>
+</section>
+{% endblock %}
